@@ -52,7 +52,7 @@ public class LogradouroRepository
         using var comando = factory.CreateCommand(); //Cria comando
         comando!.Connection = conexao; //Atribui conexão
         conexao.Open();
-        comando.CommandText = @"SELECT id_logradouro, cep, pais, uf, cidade, bairro, logradouro FROM tb_logradouro;";
+        comando.CommandText = @"SELECT id, cep, pais, uf, cidade, bairro, logradouro FROM tb_logradouro;";
         using var reader = comando.ExecuteReader();
         // carrega os dados para ser retornado e utilizado no databinding
         List<Logradouro> dadosRetorno = new List<Logradouro>();
